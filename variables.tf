@@ -4,11 +4,17 @@ Map of consumption_budget_resource_group_lookup, attributes below
 Required:
     - name
     - resource_group_id
+Optional:
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
     name              = string
     resource_group_id = string
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
